@@ -1,6 +1,6 @@
-import { eq } from "drizzle-orm";
+import { eq, desc, and } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { InsertUser, users, testimonials, blogPosts, contactSubmissions, faqEntries, services, Testimonial, BlogPost, FaqEntry, Service, ContactSubmission } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -89,4 +89,107 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// Testimonials queries
+export async function getPublishedTestimonials(): Promise<Testimonial[]> {
+  const db = await getDb();
+  if (!db) return [];
+
+  return await db.select().from(testimonials).where(eq(testimonials.isPublished, true)).orderBy(desc(testimonials.createdAt));
+}
+
+export async function getAllTestimonials(): Promise<Testimonial[]> {
+  const db = await getDb();
+  if (!db) return [];
+
+  return await db.select().from(testimonials).orderBy(desc(testimonials.createdAt));
+}
+
+// Blog posts queries
+export async function getPublishedBlogPosts(): Promise<BlogPost[]> {
+  const db = await getDb();
+  if (!db) return [];
+
+  return await db.select().from(blogPosts).where(eq(blogPosts.isPublished, true)).orderBy(desc(blogPosts.publishedAt));
+}
+
+export async function getBlogPostBySlug(slug: string): Promise<BlogPost | undefined> {
+  const db = await getDb();
+  if (!db) return undefined;
+
+  const result = await db.select().from(blogPosts).where(and(eq(blogPosts.slug, slug), eq(blogPosts.isPublished, true))).limit(1);
+
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function getAllBlogPosts(): Promise<BlogPost[]> {
+  const db = await getDb();
+  if (!db) return [];
+
+  return await db.select().from(blogPosts).orderBy(desc(blogPosts.publishedAt));
+}
+
+// FAQ queries
+export async function getPublishedFaqEntries(): Promise<FaqEntry[]> {
+  const db = await getDb();
+  if (!db) return [];
+
+  return await db.select().from(faqEntries).where(eq(faqEntries.isPublished, true)).orderBy(faqEntries.order);
+}
+
+export async function getAllFaqEntries(): Promise<FaqEntry[]> {
+  const db = await getDb();
+  if (!db) return [];
+
+  return await db.select().from(faqEntries).orderBy(faqEntries.order);
+}
+
+// Services queries
+export async function getPublishedServices(): Promise<Service[]> {
+  const db = await getDb();
+  if (!db) return [];
+
+  return await db.select().from(services).where(eq(services.isPublished, true)).orderBy(services.order);
+}
+
+export async function getAllServices(): Promise<Service[]> {
+  const db = await getDb();
+  if (!db) return [];
+
+  return await db.select().from(services).orderBy(services.order);
+}
+
+// Contact submissions
+export async function createContactSubmission(data: ContactSubmission): Promise<void> {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot create contact submission: database not available");
+    return;
+  }
+
+  try {
+    await db.insert(contactSubmissions).values(data);
+  } catch (error) {
+    console.error("[Database] Failed to create contact submission:", error);
+    throw error;
+  }
+}
+
+export async function getAllContactSubmissions(): Promise<ContactSubmission[]> {
+  const db = await getDb();
+  if (!db) return [];
+
+  return await db.select().from(contactSubmissions).orderBy(desc(contactSubmissions.createdAt));
+}
+
+export async function markContactAsRead(id: number): Promise<void> {
+  const db = await getDb();
+  if (!db) return;
+
+  try {
+    await db.update(contactSubmissions).set({ isRead: true }).where(eq(contactSubmissions.id, id));
+  } catch (error) {
+    console.error("[Database] Failed to mark contact as read:", error);
+    throw error;
+  }
+}
+
