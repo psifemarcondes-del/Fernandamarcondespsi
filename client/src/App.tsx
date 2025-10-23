@@ -4,6 +4,8 @@ import NotFound from "@/pages/NotFound";
 import Home from "@/pages/Home";
 import BlogPost from "@/pages/BlogPost";
 import Admin from "@/pages/Admin";
+import Testes from "@/pages/Testes";
+import ServicosMaisPedidos from "@/pages/ServicosMaisPedidos";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -15,6 +17,8 @@ function Router() {
       <Route path={"/"} component={Home} />
       <Route path={"/blog/:slug"} component={BlogPost} />
       <Route path={"/admin"} component={Admin} />
+      <Route path={"/testes"} component={Testes} />
+      <Route path={"/servicos-mais-pedidos"} component={ServicosMaisPedidos} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

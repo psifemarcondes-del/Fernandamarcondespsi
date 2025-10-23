@@ -31,6 +31,9 @@ export default function Home() {
             <a href="#servicos" className="text-slate-600 hover:text-slate-900 transition">
               Serviços
             </a>
+            <a href="/testes" className="text-slate-600 hover:text-slate-900 transition">
+              Testes
+            </a>
             <a href="#sobre" className="text-slate-600 hover:text-slate-900 transition">
               Sobre
             </a>
@@ -70,9 +73,9 @@ export default function Home() {
                   Agendar Consulta
                 </Button>
               </a>
-              <a href="#servicos">
+              <a href="/servicos-mais-pedidos">
                 <Button size="lg" variant="outline">
-                  Conhecer Serviços
+                  Serviços Mais Pedidos
                   <ChevronRight className="w-5 h-5 ml-2" />
                 </Button>
               </a>
