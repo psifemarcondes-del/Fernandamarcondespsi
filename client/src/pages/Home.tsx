@@ -34,6 +34,9 @@ export default function Home() {
             <a href="/testes" className="text-slate-600 hover:text-slate-900 transition">
               Testes
             </a>
+            <a href="/faq" className="text-slate-600 hover:text-slate-900 transition">
+              FAQ
+            </a>
             <a href="#sobre" className="text-slate-600 hover:text-slate-900 transition">
               Sobre
             </a>
@@ -305,10 +308,15 @@ export default function Home() {
       </section>
 
       {/* FAQ Section */}
-      <section className="bg-slate-50 py-20">
+      <section className="bg-slate-50 py-20" id="faq">
         <div className="container mx-auto px-4">
           <h2 className="text-4xl font-bold text-slate-900 mb-12 text-center">Perguntas Frequentes</h2>
           <FaqSection />
+          <div className="text-center mt-12">
+            <a href="/faq">
+              <Button className="bg-primary hover:bg-primary-dark text-white">Ver Todas as Perguntas</Button>
+            </a>
+          </div>
         </div>
       </section>
 
